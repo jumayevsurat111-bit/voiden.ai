@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOIDEN AI — Video Studio</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d0b;color:#edf3ee;font-family:Arial,sans-serif}
+header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25342c}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:#d99b42}
+.tag{color:#a7b5aa;font-size:12px}
+main{max-width:950px;margin:65px auto;padding:0 22px}
+h1{font-size:clamp(35px,6vw,58px);margin:0 0 12px}
+h1 span{color:#e4a54b}
+.subtitle{color:#9aa99e;margin-bottom:35px}
+.panel{background:#101a14;border:1px solid #2a3a2e;border-radius:17px;padding:25px}
+label{display:block;font-size:13px;color:#c5d0c7;margin:20px 0 9px}
+textarea,select{width:100%;background:#0a110d;color:white;border:1px solid #34463a;border-radius:9px;padding:14px;font-size:15px;outline:none}
+textarea{height:125px;resize:vertical}
+textarea:focus,select:focus{border-color:#d99b42}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+button{cursor:pointer;border:0;border-radius:9px;font-weight:bold}
+.generate{width:100%;padding:17px;margin-top:25px;background:#d99b42;color:#11180f;font-size:16px}
+.generate:hover{background:#f0b65f}
+.upload{display:block;padding:15px;border:1px dashed #526454;border-radius:9px;color:#bdc9be;text-align:center;cursor:pointer}
+#imageInput{display:none}
+#preview{max-width:100%;max-height:180px;display:none;margin:15px auto;border-radius:10px}
+#status{color:#e5ad5b;text-align:center;margin-top:18px;line-height:1.5}
+footer{text-align:center;color:#647268;padding:35px;font-size:12px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}main{margin:40px auto}.panel{padding:17px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">VOIDEN<span> AI</span></div>
+  <div class="tag">PERSONAL VIDEO STUDIO</div>
+</header>
+
+<main>
+  <h1>Create beyond <span>reality.</span></h1>
+  <p class="subtitle">Turn your imagination into cinematic video.</p>
+
+  <section class="panel">
+    <label>YOUR VIDEO PROMPT</label>
+    <textarea id="prompt" placeholder="Describe your scene... For example: A mysterious warrior standing in a dark futuristic city, cinematic lighting, anime style..."></textarea>
+
+    <div class="grid">
+      <div>
+        <label>VIDEO DURATION</label>
+        <select id="duration">
+          <option>5 seconds</option>
+          <option>10 seconds</option>
+          <option>15 seconds</option>
+          <option>20 seconds</option>
+          <option>30 seconds</option>
+        </select>
+      </div>
+      <div>
+        <label>VISUAL STYLE</label>
+        <select id="style">
+          <option>Anime cinematic</option>
+          <option>Realistic</option>
+          <option>Dark fantasy</option>
+          <option>3D animation</option>
+          <option>Cyberpunk</option>
+        </select>
+      </div>
+      <div>
+        <label>ASPECT RATIO</label>
+        <select id="ratio">
+          <option>16:9</option>
+          <option>9:16</option>
+          <option>1:1</option>
+        </select>
+      </div>
+    </div>
+
+    <label>REFERENCE IMAGE (OPTIONAL)</label>
+    <label class="upload" for="imageInput">＋ Upload character or reference image</label>
+    <input type="file" id="imageInput" accept="image/*">
+    <img id="preview" alt="Reference preview">
+
+    <button class="generate" onclick="generate()">✦ GENERATE VIDEO</button>
+    <div id="status">Your creative studio is ready.</div>
+  </section>
+</main>
+
+<footer>VOIDEN AI © 2026 · MADE FOR CREATORS</footer>
+
+<script>
+const imageInput=document.getElementById("imageInput");
+imageInput.addEventListener("change",()=>{
+  const file=imageInput.files[0];
+  if(file){
+    const preview=document.getElementById("preview");
+    preview.src=URL.createObjectURL(file);
+    preview.style.display="block";
+  }
+});
+
+function generate(){
+  const prompt=document.getElementById("prompt").value.trim();
+  const status=document.getElementById("status");
+  if(!prompt){
+    status.textContent="Please describe your video first.";
+    return;
+  }
+  status.textContent="Your prompt is ready. Video generation API is not connected yet.";
+}
+</script>
+</body>
+</html>
+
