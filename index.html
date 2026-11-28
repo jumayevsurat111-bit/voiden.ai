@@ -101,15 +101,43 @@ imageInput.addEventListener("change",()=>{
   }
 });
 
-function generate(){
-  const prompt=document.getElementById("prompt").value.trim();
-  const status=document.getElementById("status");
-  if(!prompt){
-    status.textContent="Please describe your video first.";
+
+async function generate() {
+  const prompt = document.getElementById("prompt").value.trim();
+  const status = document.getElementById("status");
+
+  if (!prompt) {
+    status.textContent = "Please enter a prompt first.";
     return;
   }
-  status.textContent="Your prompt is ready. Video generation API is not connected yet.";
+
+  status.textContent = "Sending your request to VOIDEN AI...";
+
+  try {
+    const result = await fetch(
+      "https://voidem-ai-api.jumayevsurat111.workers.dev/generate",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          prompt: prompt,
+          duration: parseInt(document.getElementById("duration").value),
+          style: document.getElementById("style").value,
+          ratio: document.getElementById("ratio").value
+        })
+      }
+    );
+
+    const data = await result.json();
+
+    if (!result.ok) throw new Error(data.error || "Request failed");
+
+    status.textContent = data.message;
+  } catch (error) {
+    status.textContent = "Error: " + error.message;
+  }
 }
+
 </script>
 </body>
 </html>
